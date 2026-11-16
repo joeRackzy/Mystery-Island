@@ -90,11 +90,18 @@ def get_avaliable_location(location):
     return island_map[location]
 
 def move_player(player):
+    if player["energy"] < 0:
+        print("GAME OVER! You have run out of energy.") 
+        return
+        
+    
     if player["raining"]:
         print("please you cannot move is raining")
         return
+    
+    
     avaliable_locations = get_avaliable_location(player["location"])
-
+    
     for number , location in enumerate(avaliable_locations):
         print(f"{number}. {location}")
 
@@ -116,20 +123,19 @@ def move_player(player):
     destination = avaliable_locations[choice]
 
     if destination == "old_bridge" and "rope" not in player["inventory"]:
-        print("You  need a rope to get to old bridge.")  
+        print("You need a rope to get to old bridge.")  
         return 
     
     player["location"] = destination
     player["energy"] -= 1
-    if player["energy"] <=0:
-        print("GAME OVER! You have run out of energy.") 
-        return
-    
     print(f"You have move to {destination}")
+    if player["energy"] < 0:
+        print("You have lost your energy GAME OVER!")
+        return
 
     
 def collect_object(player):
-    if player["location"] not in "jungle" and player["location"] not in "cave":
+    if player["location"] != "jungle" and player["location"] != "cave":
         print(f"You have nothing to collect in {player["location"]}")
         return 
 
@@ -147,7 +153,7 @@ def collect_object(player):
 
 
     elif player["location"] == "cave" and "lantern" not in player["inventory"]:
-        answer = input("You found a lantern! do you like to collect it (yes/no)")
+        answer = input("You found a lantern! do you like to collect it (yes/no)").strip().lower()
 
         if answer == "yes":
             player["inventory"].append("lantern")
@@ -161,11 +167,11 @@ def collect_object(player):
 def restore_lighthouse(player):
     if player["location"] != "lighthouse":
         print("you must get to lighthouse before you can retsore the beacon")
-        return
+        return False
     if "lantern" not in player["inventory"]:
         print("there is not lanter in you inventory!")
         print("you must have the lantern in your inventory")
-        return
+        return False
 
     choice = input("do you want to restore the beacon?").lower().strip()
     if choice == "yes":
@@ -179,6 +185,7 @@ def restore_lighthouse(player):
     else:
         print("invalid input try again")
         return False
+    
 tickets = []
 count = 1    
 def player_id(player):
@@ -278,17 +285,16 @@ def play_game():
       
 def main():
     while True:
-        
-        play_game()                                        
-        replay = input("would you like to play again? (yes/no) ").lower().strip()
-        if replay == "yes":
-            continue 
-                               
-        elif replay == "no":
-            break
-        else:
-            continue
-                
+        play_game() 
+        while True:                                      
+            replay = input("would you like to play again? (yes/no) ").lower().strip()
+            if replay == "yes":
+                break  
+                                
+            elif replay == "no":
+                return
+            else:
+                continue    
              
 
 main()
