@@ -13,5 +13,8 @@ A text-based adventure game built with Python.
 - Functions, Loops, If/Else
 - Dictionaries and Lists
 - File handling with JSON
+- ## Main Project
+The real game is inside the `mystery_island` folder.
+The Practice.py and Practice.json files are my practice files where I learned JSON and Python logic.
 
 Built by Joseph Ameh - Learn2Earn Fellow
