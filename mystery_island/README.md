@@ -72,7 +72,6 @@ mystery_island/
 ├── test_main.py
 ├── README.md
 ├── .gitignore
-└── monkey.py
 ```
 
 - `main.py` — Contains the game logic.
