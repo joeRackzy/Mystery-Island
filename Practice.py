@@ -2,7 +2,7 @@ import random
 import time
 
 from pathlib import Path
-JSON_FILE = Path(__file__).resolve().parent / "monkey.json"
+JSON_FILE = Path(__file__).resolve().parent / "practice.json"
 import json
 
 
